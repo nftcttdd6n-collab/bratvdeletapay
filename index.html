@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Братья в деле — демо</title>
+<meta name="claude:search" content="Демо игры-тапалки Братья в деле с летающими хомяками. Тапы, энергия, бизнесы, улучшения, задания, профиль и пример рейтинга.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#ffd9e8;--card:#fff5f9;--text:#4a0d2b;--dim:#a04a72;--water:#e8357f;--gold:#ff5c9d;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#35091f;--card:#55132f;--text:#fff0f6;--dim:#f2a6c6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#35091f;--card:#55132f;--text:#fff0f6;--dim:#f2a6c6}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;display:flex;flex-direction:column;max-width:460px;margin:auto;user-select:none;-webkit-user-select:none}
+main{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.card{background:var(--card);border-radius:14px;padding:10px 12px}
+.stats .card{flex:1;text-align:center}
+small{color:var(--dim);display:block}
+h1{margin:0;text-align:center;font-size:40px}
+.bar{height:10px;border-radius:9px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+#tap{border:0;background:radial-gradient(circle,#58c4b4,var(--water) 70%);border-radius:50%;width:min(72vw,280px);aspect-ratio:1;margin:auto;flex:none;touch-action:none;cursor:pointer;transition:transform .08s}
+#tap:active{transform:scale(.95)}
+#tap svg{width:80%}
+button{font:inherit;color:inherit;cursor:pointer}
+.buy{border:0;background:var(--gold);color:#2b1a00;border-radius:10px;padding:9px 12px;font-weight:700;flex:none}
+.buy:disabled{opacity:.4}
+nav{display:flex;background:var(--card);padding:6px}
+nav button{flex:1;border:0;background:none;padding:10px 0;border-radius:10px}
+nav .on{background:var(--water);color:#fff}
+.fly{position:fixed;pointer-events:none;font-size:26px;font-weight:800;animation:up .8s forwards}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+body{background:radial-gradient(circle at 50% 30%,#ff8fbd55,transparent 65%),var(--bg)}
+.card{box-shadow:0 4px 14px #c2185b30;border:1px solid #ff8fbd55}
+#tap{background:radial-gradient(circle at 35% 30%,#ffc2da,#ff5c9d 55%,#c2185b);border:8px solid #ffffff66;box-shadow:0 0 45px #ff4f98aa,inset 0 -14px 30px #8a0f4470;overflow:hidden;padding:0}
+#tap img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.buy{color:#fff;background:linear-gradient(#ff77ae,#e0246f)}
+.ic{width:1em;height:1em;vertical-align:-.12em}
+nav .ic{display:block;margin:0 auto 3px;width:22px;height:22px}
+.photo{text-align:center;cursor:pointer;font-weight:700}
+.fly{color:#fff;text-shadow:0 2px 8px #c2185b}
+#tap svg,#tap img{animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(-8px) rotate(-3deg) scale(1.05)}50%{transform:translateY(10px) rotate(3deg) scale(1.05)}}
+.fly{text-align:center;z-index:5;pointer-events:none}
+.fly svg,.fly img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover}
+@keyframes up{to{transform:translate(var(--x,0),-220px) rotate(var(--a,0deg)) scale(.5);opacity:0}}
+:root,:root[data-theme=dark],:root:not([data-theme=light]){color-scheme:dark;--bg:#1b0b45;--card:#34196f;--text:#fff;--dim:#c5b4f5;--water:#8b3dff;--gold:#ffb02e}
+body{background:radial-gradient(circle at 50% 25%,#7b2ff7 0,transparent 55%),linear-gradient(#1b0b45,#3a0f5c)}
+.card{border:1px solid #b890ff66;box-shadow:0 5px 0 #14073a}
+#tap{background:radial-gradient(circle at 35% 30%,#ffe08a,#ff9f1c 55%,#d9480f);box-shadow:0 0 50px #ffb02eaa,inset 0 -14px 30px #8a2b0070}
+.buy{color:#3a1600;background:linear-gradient(#ffe066,#ff9f1c);box-shadow:0 4px 0 #b35c00}
+.buy:active{transform:translateY(3px);box-shadow:none}
+nav button{font-size:11px}
+.in{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.ham{position:fixed;width:52px;z-index:3;cursor:pointer;transition:left 4s ease-in-out,top 4s ease-in-out}
+.ham svg{width:100%;display:block;animation:float 2s ease-in-out infinite}
+.ham.pop{animation:pop .5s forwards}@keyframes pop{to{transform:scale(1.8);opacity:0}}
+body{background:#1b0b45}
+#bg,#bg div,#bg svg{position:fixed;pointer-events:none}
+#bg{inset:0;z-index:-1;overflow:hidden}
+#scene{inset:-4%;background:center/cover;animation:zoom 18s ease-in-out infinite alternate;transition:background-image 1s}
+@keyframes zoom{to{transform:scale(1.08) translateY(-1.5%)}}
+#shade{inset:0;background:linear-gradient(#14073acc,#14073a66 45%,#14073ae6)}
+.coinfall{top:-30px;font-size:22px;animation:fall 7s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#bg .heli{width:90px;top:16%;left:-100px;animation:heli 16s linear infinite}@keyframes heli{50%{transform:translate(60vw,20px)}100%{transform:translate(130vw,-10px)}}
+#bg .rocket{width:34px;right:8%;bottom:-70px;animation:rocket 11s ease-in infinite}@keyframes rocket{60%,100%{transform:translateY(-125vh)}}
+.card{background:#2b1260d9}
+#tap{background:#3a1670;border:6px solid #ffb02e}
+#tap img{width:100%;height:100%;object-fit:cover}
+.ham img,.fly img{width:100%;border-radius:50%;border:2px solid #ffd45c;animation:float 2s ease-in-out infinite}
+.ham{width:58px}
+.biz{flex:none;height:210px;border-radius:16px;overflow:hidden;background:center/cover;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid #b890ff}
+.biz .card{border:0;border-radius:0;box-shadow:none}.biz .row>div{flex:1}
+.bar{height:14px;border:1px solid #ffd45c88}
+.bar i{background:repeating-linear-gradient(45deg,#ffb02e 0 10px,#ffe066 10px 20px);background-size:200% 100%;animation:flow 1.2s linear infinite;box-shadow:0 0 12px #ffc93c;transition:width .4s}
+@keyframes flow{to{background-position:-56.57px 0}}
+.boom{position:fixed;width:20px;height:20px;border-radius:50%;background:#ffc93c;border:3px solid #e08a00;pointer-events:none;z-index:6}
+.pic{width:54px;height:54px;border-radius:14px;border:2px solid #ffd45c;flex:none}
+nav img{display:block;width:34px;height:34px;border-radius:10px;margin:0 auto 3px}
+</style>
+</head>
+<body>
+<div id="bg"><div id="scene"></div><div id="shade"></div>
+<svg class="heli" viewBox="0 0 90 46"><path d="M5 6h70M40 6v10" stroke="#ddd" stroke-width="3"/><ellipse cx="44" cy="28" rx="24" ry="13" fill="#1a1030"/><path d="M22 26L2 18v10l20 6zM28 44h36" stroke="#1a1030" stroke-width="5" fill="#1a1030"/><circle cx="58" cy="25" r="7" fill="#ffd45c"/></svg>
+<svg class="rocket" viewBox="0 0 34 66"><path d="M17 0q16 18 8 46H9Q1 18 17 0z" fill="#eee"/><path d="M9 32L0 52h10zM25 32l9 20H24z" fill="#e8357f"/><circle cx="17" cy="22" r="6" fill="#4cc9f0"/><path d="M11 47l6 19 6-19z" fill="#ffb02e"/></svg></div>
+<main id="view"></main>
+<nav id="nav"></nav>
+<script>
+window.Telegram?.WebApp?.ready();window.Telegram?.WebApp?.expand();window.Telegram?.WebApp?.disableVerticalSwipes?.();
+const KEY='bratyaDemo';
+let s={coins:0,total:0,energy:1000,tap:0,tank:0,biz:[0,0,0,0],done:{},day:'',taps:0,last:Date.now()};
+try{Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const BIZ=[['Лимонадная лавка',200,40],['Тоннельная шахта',1000,180],['Фабрика LM',5000,750],['Золотая башня',25000,3200]];
+const RANKS=[['Новичок',0],['Грызун',1000],['Строитель',10000],['Прораб',50000],['Магнат',250000],['Легенда',1000000]];
+const TASKS=[['t100','Сделать 100 тапов',500,()=>s.taps>=100],['biz','Купить первый бизнес',1000,()=>s.biz.some(x=>x)],['10k','Заработать всего 10 000',3000,()=>s.total>=10000]];
+const fmt=n=>Math.floor(n).toLocaleString('ru');
+const perTap=()=>1+s.tap,max=()=>1000+500*s.tank;
+const hour=()=>BIZ.reduce((a,b,i)=>a+b[2]*s.biz[i],0);
+const price=(base,lvl)=>Math.round(base*Math.pow(1.6,lvl));
+const today=()=>new Date().toDateString();
+const add=n=>{s.coins+=n;s.total+=n};
+const SCENES=[['city','Ночной город хомяков'],['factory','Фабрика LM'],['gold','Золотой город'],['cosmo','Хомячий космодром'],['underground','Секретное подполье']];
+let preview=null,tab=0,photo='';
+const rank=()=>RANKS.reduce((a,x,i)=>s.total>=x[1]?i:a,0);
+const hero=()=>`img/hero${rank()+1}.jpg`;
+const scene=()=>preview??Math.min(rank(),4);
+for(let i=0;i<9;i++){const c=document.createElement('div');c.className='coinfall';c.style.left=Math.random()*95+'%';c.style.animationDelay=-Math.random()*7+'s';c.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" style="position:static"><circle cx="10" cy="10" r="9" fill="#ffc93c" stroke="#e08a00" stroke-width="2"/></svg>';document.getElementById('bg').append(c)}
+
+const svg=d=>`<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
+const COIN=svg('<circle cx="12" cy="12" r="11" fill="#ffb3d1"/><circle cx="12" cy="12" r="8" fill="#e8357f"/><path d="M12 6l1.8 4 4.2.4-3.200 2.800 1 4.300L12 15.200l-3.800 2.300 1-4.300L6 10.400l4.200-.4z" fill="#fff"/>');
+const BOLT=svg('<path d="M14 1L4 14h7l-1 9 10-13h-7z"/>');
+const ICONS=['<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>','<path d="M3 21V9l6 4V9l6 4V3h6v18z"/>','<path d="M12 2l8 9h-5v11H9V11H4z"/>','<path d="M9 17l-5-5 2-2 3 3 9-9 2 2z" stroke="currentColor" stroke-width="2"/>','<path d="M4 21V11h4v10zm6 0V3h4v18zm6 0v-7h4v7z"/>','<circle cx="12" cy="8" r="5"/><path d="M3 22c0-11 18-11 18 0z"/>'];
+const beaver=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="52" cy="52" r="24" fill="#e58a2b"/><circle cx="148" cy="52" r="24" fill="#e58a2b"/><circle cx="52" cy="52" r="12" fill="#ff9fb4"/><circle cx="148" cy="52" r="12" fill="#ff9fb4"/><ellipse cx="100" cy="112" rx="72" ry="76" fill="#f6a23c"/><ellipse cx="100" cy="140" rx="48" ry="44" fill="#fff1d6"/><ellipse cx="68" cy="112" rx="28" ry="22" fill="#fff1d6"/><ellipse cx="132" cy="112" rx="28" ry="22" fill="#fff1d6"/><circle cx="74" cy="84" r="11" fill="#1c1030"/><circle cx="126" cy="84" r="11" fill="#1c1030"/><circle cx="78" cy="80" r="4" fill="#fff"/><circle cx="130" cy="80" r="4" fill="#fff"/><ellipse cx="100" cy="104" rx="9" ry="6" fill="#e0527a"/><path d="M86 118q14 14 28 0" stroke="#7a3b1a" stroke-width="5" fill="none"/><path d="M80 150l20 12 20-12v26l-20-10-20 10z" fill="#e8357f"/></svg>`;
+const pic=n=>`<img class="pic" src="img/${n}.jpg" alt="">`;
+const PICS={'data-up="tap"':'t11','data-up="tank"':'t3','data-fill':'t8','data-daily':'gift','data-task="t100"':'t6','data-task="biz"':'t4','data-task="10k"':'t9'};
+const item=(title,sub,label,attr,off)=>`<div class="card row">${PICS[attr]?pic(PICS[attr]):''}<div style="flex:1">${title}<small>${sub}</small></div><button class="buy" ${attr} ${off?'disabled':''}>${label}</button></div>`;
+const head=()=>`<h1>${COIN} <span id="coins">${fmt(s.coins)}</span></h1>`;
+function render(){
+ let h=head();
+ if(tab==0){
+  let r=0;RANKS.forEach((x,i)=>{if(s.total>=x[1])r=i});
+  const n=RANKS[r+1],p=n?(s.total-RANKS[r][1])/(n[1]-RANKS[r][1])*100:100;
+  h=`<div class="row stats"><div class="card"><small>За тап</small>+${perTap()}</div><div class="card"><small>Доход в час</small>${fmt(hour())}</div></div>${h}<div class="row"><b>${RANKS[r][0]}</b><small>Уровень ${r+1}/${RANKS.length}</small></div><div class="bar"><i style="width:${p}%"></i></div><button id="tap" aria-label="Тапнуть"><img src="${hero()}" alt="Твой хомяк"></button><b>${BOLT} <span id="en">${Math.floor(s.energy)}</span> / ${max()}</b><button class="buy" data-scene>Следующий фон: ${SCENES[scene()][1]}</button>`;
+ }
+ if(tab==1)h+=BIZ.map((b,i)=>{const c=price(b[1],s.biz[i]);return `<div class="biz" style="background-image:url(img/biz${i+1}.jpg)">${item(b[0],`Ур. ${s.biz[i]}, +${fmt(b[2])} в час<div class="bar"><i style="width:${Math.min(s.biz[i],10)*10}%"></i></div>`,fmt(c),`data-biz="${i}"`,s.coins<c)}</div>`}).join('');
+ if(tab==2){
+  const a=price(500,s.tap),b=price(400,s.tank);
+  h+=item('Сильные лапы',`Ур. ${s.tap}, +1 за тап`,fmt(a),'data-up="tap"',s.coins<a)+item('Большой запас сил',`Ур. ${s.tank}, +500 энергии`,fmt(b),'data-up="tank"',s.coins<b);
+ }
+ if(tab==3){
+  h+=item('Ежедневная награда','1 000 монет раз в день',s.day==today()?'Получено':'Забрать','data-daily',s.day==today());
+  h+=TASKS.map(t=>item(t[1],'+'+fmt(t[2]),s.done[t[0]]?'Готово':'Забрать',`data-task="${t[0]}"`,s.done[t[0]]||!t[3]())).join('');
+ }
+ if(tab==2)h+=item('Полная энергия','Восстановить прямо сейчас',300,'data-fill',s.coins<300||s.energy>=max());
+ if(tab==4){
+  const list=[['Макс',120000],['Артём',48000],['Лиза',15000],['Даня',4000],['Ты',Math.floor(s.total)]].sort((a,b)=>b[1]-a[1]);
+  h='<b>Рейтинг (демо: соперники выдуманы)</b>'+list.map((p,i)=>`<div class="card row"><b>${i+1}</b>${pic(["t9","t10","t7","t1","t0"][i])}<b style="flex:1">${p[0]}</b><span>${COIN} ${fmt(p[1])}</span></div>`).join('');
+ }
+ if(tab==5)h+=`<img src="${hero()}" alt="" style="width:140px;align-self:center;border-radius:50%;border:4px solid #ffb02e">`+[['Всего заработано',fmt(s.total)],['Тапов',fmt(s.taps)],['Доход в час',fmt(hour())],['Поймано хомяков',s.caught||0]].map((x,i)=>`<div class="card row">${pic(['t4','t6','t9','t1'][i])}<span style="flex:1">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ view.innerHTML=h;
+ document.getElementById('scene').style.backgroundImage=`url(img/bg-${SCENES[scene()][0]}.jpg)`;
+ nav.innerHTML=['Тап','Бизнес','Магазин','Задания','Рейтинг','Профиль'].map((x,i)=>`<button data-tab="${i}" class="${i==tab?'on':''}"><img src="img/${['t0','t9','gift','t7','t11','t10'][i]}.jpg" alt="">${x}</button>`).join('');
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+view.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('#tap')||s.energy<perTap())return;
+ s.energy-=perTap();s.taps++;add(perTap());
+ coins.textContent=fmt(s.coins);en.textContent=Math.floor(s.energy);
+ const f=document.createElement('div');f.className='fly';f.innerHTML=`<img src="${hero()}" alt="">`+'+'+perTap();
+ f.style.setProperty('--x',(Math.random()*200-100)+'px');f.style.setProperty('--a',(Math.random()*180-90)+'deg');
+ f.style.left=e.clientX-10+'px';f.style.top=e.clientY-30+'px';
+ document.body.append(f);setTimeout(()=>f.remove(),800);
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.id=='tap')return;
+ const d=b.dataset;
+ const pay=c=>s.coins>=c&&(s.coins-=c,true);
+ if(d.tab){tab=+d.tab;view.classList.remove('in');view.offsetWidth;view.classList.add('in')}
+ if('scene' in d)preview=(scene()+1)%5;
+ if('fill' in d&&s.energy<max()&&pay(300))s.energy=max();
+ if(d.biz&&pay(price(BIZ[d.biz][1],s.biz[d.biz])))s.biz[d.biz]++;
+ if(d.up&&pay(price(d.up=='tap'?500:400,s[d.up])))s[d.up]++;
+ if('daily' in d&&s.day!=today()){s.day=today();add(1000)}
+ if(d.task&&!s.done[d.task]){s.done[d.task]=1;add(TASKS.find(t=>t[0]==d.task)[2])}
+ save();render();
+});
+view.addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const img=new Image(),r=new FileReader();
+ r.onload=()=>img.src=r.result;
+ img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=500;
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,500,500);
+  photo=c.toDataURL('image/jpeg',.85);try{localStorage.setItem(KEY+'Photo',photo)}catch(e){}render()};
+ r.readAsDataURL(f);
+});
+function boom(x,y,n=12){
+ for(let i=0;i<n;i++){const c=document.createElement('div');c.className='boom';c.style.left=x-10+'px';c.style.top=y-10+'px';document.body.append(c);
+  const a=Math.PI*2*i/n+Math.random(),d=60+Math.random()*90;
+  c.animate([{transform:'scale(.4)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.2) rotateY(540deg)`,offset:.6},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+120}px) scale(.3)`,opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>c.remove();
+ }
+}
+view.addEventListener('pointerdown',e=>{if(e.target.closest('#tap')&&s.energy>=perTap())boom(e.clientX,e.clientY,8)},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.ham'))boom(e.clientX,e.clientY,18)},true);
+function tick(){
+ const now=Date.now(),sec=Math.max(0,(now-s.last)/1000);s.last=now;
+ add(hour()*Math.min(sec,10800)/3600);
+ s.energy=Math.min(max(),s.energy+sec*3);
+ if(window.coins){coins.textContent=fmt(s.coins)}
+ if(window.en){en.textContent=Math.floor(s.energy)}
+ save();
+}
+tick();render();setInterval(tick,1000);
+const move=el=>{el.style.left=Math.random()*(innerWidth-56)+'px';el.style.top=Math.random()*(innerHeight-130)+'px'};
+function spawn(){
+ const el=document.createElement('div');el.className='ham';el.innerHTML=`<img src="img/fly${1+Math.floor(Math.random()*4)}.jpg" alt="">`;move(el);document.body.append(el);
+ const t=setInterval(()=>move(el),4000);setTimeout(()=>move(el),50);
+ el.onpointerdown=()=>{
+  clearInterval(t);el.onpointerdown=null;el.classList.add('pop');add(50);s.caught=(s.caught||0)+1;save();
+  for(let i=0;i<8;i++){const c=document.createElement('div');c.className='fly';c.innerHTML=COIN;
+   const r=el.getBoundingClientRect();c.style.left=r.left+'px';c.style.top=r.top+'px';
+   c.style.setProperty('--x',(Math.random()*240-120)+'px');document.body.append(c);setTimeout(()=>c.remove(),800)}
+  setTimeout(()=>el.remove(),500);setTimeout(spawn,2500);
+ };
+}
+for(let i=0;i<4;i++)spawn();
+</script>
+</body>
+</html>
